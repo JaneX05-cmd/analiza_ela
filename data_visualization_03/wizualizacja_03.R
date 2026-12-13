@@ -1,1 +1,0 @@
-source("data_analysis_02/02_analiza_danych.R")
