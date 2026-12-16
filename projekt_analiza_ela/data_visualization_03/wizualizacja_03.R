@@ -81,7 +81,7 @@ strefy <- analiza$strefy_poziomy
 kolory <- c(informatyczna = "#235A91", techniczna = "#B84B14", Polska = "#737373")
 etykiety <- c(informatyczna = "Kierunki informatyczne",
               techniczna = "Automatyka, robotyka i mechatronika",
-              Polska = "Polska · II stopień")
+              Polska = "Absolwenci w Polsce")
 liczba <- label_number(decimal.mark = ",")
 wwz_etykieta <- label_number(accuracy = 0.01, decimal.mark = ",")
 procent <- label_number(decimal.mark = ",", suffix = "%")
@@ -101,7 +101,7 @@ w1 <- ggplot(sciezka, aes(rok, wwz, colour = grupa)) +
   scale_x_continuous(breaks = 1:5) +
   scale_y_continuous(labels = liczba, expand = expansion(mult = c(0.10, 0.13))) +
   guides(colour = guide_legend(nrow = wiersze_legendy_w1, byrow = TRUE)) +
-  labs(title = "Zarobki przez pięć lat po studiach",
+  labs(title = "Zarobki w ciągu pięciu lat od skończenia studiów",
        subtitle = "Studia II stopnia, roczniki 2014–2020",
        x = "Rok po dyplomie", y = "WWZ (średnia ważona)",
        caption = "WWZ równy 1 odpowiada przeciętnym zarobkom w powiecie zamieszkania.") +
@@ -129,7 +129,7 @@ w2 <- ggplot(w2_dane, aes(proc_absolwentow, grupa, fill = strefa)) +
   scale_x_continuous(breaks = seq(0, 100, 25), labels = procent,
                      expand = expansion(mult = 0.015)) +
   guides(fill = guide_legend(ncol = kolumny_legendy_w2, byrow = TRUE)) +
-  labs(title = "Zarobki i ryzyko bezrobocia po studiach",
+  labs(title = "Zarobki i ryzyko bezrobocia po skończeniu studiów",
        subtitle = paste0("Pierwszy rok po dyplomie. Niskie ryzyko oznacza wynik poniżej ", prog, "."),
        x = "Udział absolwentów", y = NULL,
        caption = "Kategorię przypisano według zagregowanych wyników kierunku na uczelni.") +
@@ -158,7 +158,7 @@ w3 <- ggplot(roczniki, aes(P_ROKDYP, wwz_p1, colour = grupa)) +
                      expand = expansion(mult = 0)) +
   scale_y_continuous(labels = liczba) +
   guides(colour = guide_legend(nrow = wiersze_legendy_w3, byrow = TRUE)) +
-  labs(title = "Przewaga płacowa informatyki zmalała",
+  labs(title = "Spadek przewagi płacowej informatyki",
        subtitle = opis_zmiany, x = "Rocznik dyplomu",
        y = "WWZ w 1. roku po dyplomie") +
   motyw
@@ -320,7 +320,8 @@ mapa_wskaznika <- function(kolumna, tytul, wyjasnienie, skala) {
       geom_sf_text(data = brak_wyniku, label = "×", colour = "#586579", size = 4)
   }
   wykres +
-    facet_wrap(vars(grupa_kierunku), ncol = kolumny_map_w4, labeller = as_labeller(etykiety)) +
+    facet_wrap(vars(grupa_kierunku), ncol = kolumny_map_w4,
+               labeller = as_labeller(etykiety[grupy_mapy])) +
     coord_sf(datum = NA) +
     skala +
     labs(
